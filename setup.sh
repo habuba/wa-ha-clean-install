@@ -10,8 +10,8 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 # Check if docker-compose is available
-if ! command -v docker-compose >/dev/null 2>&1; then
-    echo "❌ docker-compose is not installed. Please install docker-compose first."
+if ! command -v docker compose >/dev/null 2>&1; then
+    echo "❌ docker docker pscompose is not installed. Please install docker-compose first."
     exit 1
 fi
 
@@ -62,9 +62,9 @@ echo ""
 
 # Build and start the services
 echo "🐳 Building and starting Docker containers..."
-docker-compose down 2>/dev/null || true
-docker-compose build
-docker-compose up -d
+docker compose down 2>/dev/null || true
+docker compose build
+docker compose up -d
 
 if [ $? -eq 0 ]; then
     echo ""

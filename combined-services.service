@@ -1,0 +1,18 @@
+[Unit]
+Description=Combined Services (n8n + WAHA)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+User=%i
+Group=docker
+WorkingDirectory=%h/services
+ExecStart=/usr/local/bin/docker-compose up -d
+ExecStop=/usr/local/bin/docker-compose down
+ExecReload=/usr/local/bin/docker-compose restart
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
