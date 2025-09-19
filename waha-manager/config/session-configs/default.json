@@ -1,0 +1,36 @@
+{
+  "name": "default",
+  "status": "SCAN_QR_CODE",
+  "config": {
+    "noweb": {
+      "markOnline": true,
+      "store": {
+        "enabled": true,
+        "fullSync": true
+      }
+    },
+    "webhooks": [
+      {
+        "url": "https://httpbin.org/postgfsgfsdgfds",
+        "events": [
+          "message",
+          "message.any"
+        ],
+        "hmac": {
+          "key": null
+        },
+        "retries": {
+          "delaySeconds": 2,
+          "attempts": 15,
+          "policy": "exponential"
+        },
+        "customHeaders": null
+      }
+    ],
+    "metadata": {}
+  },
+  "me": null,
+  "engine": {
+    "engine": "NOWEB"
+  }
+}

@@ -1,0 +1,42 @@
+services:
+  waha-server:
+    image: devlikeapro/waha:noweb
+    container_name: waha-server
+    restart: unless-stopped
+    ports:
+      - "9278:3000"
+    env_file:
+      - .env
+    environment:
+      - TZ=UTC
+      - WAHA_LOG_LEVEL=INFO
+      - WAHA_SESSIONS_STORAGE=file
+      - WAHA_DOWNLOAD_MEDIA=true
+      - WHATSAPP_FILES_FOLDER=/app/.media
+    volumes:
+      - ./waha-data/sessions:/app/sessions
+      - ./waha-data/media:/app/.media
+    networks:
+      - waha-network
+
+  waha-manager:
+    build: ./waha-manager
+    container_name: waha-manager
+    depends_on:
+      - waha-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - WAHA_API_KEY=${WAHA_API_KEY}
+      - WAHA_HOST=${WAHA_HOST:-waha-server}
+      - WAHA_PORT=${WAHA_PORT:-3000}
+    volumes:
+      - ./waha-data/backups:/app/backups
+      - ./waha-data/logs:/app/logs
+    networks:
+      - waha-network
+
+networks:
+  waha-network:
+    driver: bridge
